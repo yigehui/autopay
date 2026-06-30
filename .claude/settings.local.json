@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker exec *)",
+      "Bash(node -e \"const { getRandomAddress } = require\\('./random-address'\\); getRandomAddress\\(\\).then\\(r => console.log\\(JSON.stringify\\(r, null, 2\\)\\)\\).catch\\(e => console.error\\('Error:', e.message\\)\\)\")",
+      "Bash(node -e \"const store = require\\('./mysql-store'\\); store.ensureReady\\(\\).then\\(async \\(\\) => { const rows = await store.runQuery\\('SELECT config_value FROM app_config WHERE config_key = ?', ['proxy']\\); console.log\\('DB proxy config:', rows[0]?.config_value || '\\(empty\\)'\\); }\\).catch\\(e => console.error\\('Error:', e.message\\)\\)\")"
+    ]
+  }
+}
